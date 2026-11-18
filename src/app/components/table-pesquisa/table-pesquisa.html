@@ -1,0 +1,32 @@
+<table>
+  <thead>
+    <tr>
+      <th>Cliente</th>
+      <th>Cidade</th>
+      <th>Bairro</th>
+      <th>Observação</th>
+      <th>Cartão</th>
+      <th>Pedido</th>
+      <th>Dinheiro</th>
+      <th>Troco</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (cliente of pesquisa; track $index) {
+      <tr>
+        <td>{{ cliente.nome }}</td>
+        <td>{{ cliente.cidade }}</td>
+        <td>{{ cliente.bairro }}</td>
+        <td>{{ cliente.observacao }}</td>
+        <td>{{ cliente.cartao === 0 ? "" : cliente.cartao | currency:'BRL' }}</td>
+        <td>{{ cliente.pedido }}</td>
+        <td>{{ cliente.dinheiro === 0 ? "" : cliente.dinheiro | currency:'BRL' }}</td>
+        <td>{{ cliente.troco === 0 ? "" : cliente.troco | currency:'BRL' }}</td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="9">Nenhum cliente encontrado para este roteiro.</td>
+      </tr>
+    }
+  </tbody>
+</table>

@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RoteiroHome } from './roteiro/roteiro-home/roteiro-home';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [ RoteiroHome],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
