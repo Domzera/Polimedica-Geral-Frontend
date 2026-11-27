@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
-import { ApiResponse, iClienteApi } from '../interface/api-response';
+import { ApiResponse, iCliente } from '../interface/api-response';
 import { RoteiroService } from '../../services/roteiro-service';
 import { FormsModule, FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ButonComponent } from '../../components/buton-component/buton-component';
@@ -18,20 +18,20 @@ export class RoteiroHome implements OnInit {
   private readonly Service = inject(RoteiroService);
   private readonly router = inject(Router);
 
-  lcliente!: iClienteApi[]; // Recebe a lista completa dos roteiros do dia
+  lcliente!: iCliente[]; // Recebe a lista completa dos roteiros do dia
   dataSelecionada: Date = new Date();//Data inicial
-  listaClientes: iClienteApi[] = [];
-  listaPesquisa: iClienteApi[] = [];
-  todosRoteiros: iClienteApi[] = [];
+  listaClientes: iCliente[] = [];
+  listaPesquisa: iCliente[] = [];
+  todosRoteiros: iCliente[] = [];
   pesquisaNome: string = '';
   pesquisaPedido: string = '';
 
   //Separa a lista por periodo para mostrar no HTML
-  periodo1: iClienteApi[] = [];
-  periodo2: iClienteApi[] = [];
-  periodo3: iClienteApi[] = [];
-  periodo4: iClienteApi[] = [];
-  periodo5: iClienteApi[] = [];
+  periodo1: iCliente[] = [];
+  periodo2: iCliente[] = [];
+  periodo3: iCliente[] = [];
+  periodo4: iCliente[] = [];
+  periodo5: iCliente[] = [];
 
   date = new FormGroup({
     dataSelecionada: new FormControl<string | null>(null) // Input date nativo usa string (YYYY-MM-DD)
@@ -62,7 +62,7 @@ export class RoteiroHome implements OnInit {
 
   buscaRoteiros(dataParaBuscar: Date) {
     this.Service.getRoteiro(dataParaBuscar).subscribe({
-      next: (result: ApiResponse<iClienteApi[]>) => {
+      next: (result: ApiResponse<iCliente[]>) => {
         this.listaPesquisa = [];
         this.listaClientes = []; // Iniciando a Lista Vazia
         this.periodo1 = [];
@@ -77,7 +77,7 @@ export class RoteiroHome implements OnInit {
         const dadosClientes = result.value;
 
         if (dadosClientes && Array.isArray(dadosClientes)) {
-          this.listaClientes = dadosClientes.map((clienteS: iClienteApi): iClienteApi => {
+          this.listaClientes = dadosClientes.map((clienteS: iCliente): iCliente => {
             return {
               id: clienteS.id,
               cliente: clienteS.cliente,
@@ -85,8 +85,8 @@ export class RoteiroHome implements OnInit {
               bairro: clienteS.bairro,
               observacao: clienteS.observacao,
               cartao: clienteS.cartao,
-              lojaPoli: clienteS.lojaPoli,
-              pedido: clienteS.pedido,
+              lojaPolimedica: clienteS.lojaPolimedica,
+              pedidoNf: clienteS.pedidoNf,
               dinheiroCheque: clienteS.dinheiroCheque,
               troco: clienteS.troco,
               vendedor: clienteS.vendedor,
@@ -127,7 +127,7 @@ export class RoteiroHome implements OnInit {
 
     if (nome) {
       this.Service.getCliente(nome).subscribe({
-        next: (result: ApiResponse<iClienteApi>) => {
+        next: (result: ApiResponse<iCliente>) => {
 
           const nomes = Array.isArray(result?.value) ? result.value : [];
 
@@ -154,7 +154,7 @@ export class RoteiroHome implements OnInit {
       });
     } else if (pedido) {
       this.Service.getPedido(pedido).subscribe({
-        next: (result: ApiResponse<iClienteApi>) => {
+        next: (result: ApiResponse<iCliente>) => {
 
           const pedidos = Array.isArray(result?.value) ? result.value : [];
           console.log("Result Pedidos: ", pedidos);
@@ -198,9 +198,9 @@ export class RoteiroHome implements OnInit {
     }
   }
 
-  ordena(clientes: iClienteApi[]) {
+  ordena(clientes: iCliente[]) {
 
-    const ordem = clientes.map((dados: iClienteApi) => {
+    const ordem = clientes.map((dados: iCliente) => {
       return {
         id: dados.id,
         cliente: dados.cliente,
@@ -208,8 +208,8 @@ export class RoteiroHome implements OnInit {
         bairro: dados.bairro,
         observacao: dados.observacao,
         cartao: dados.cartao || 0,
-        pedido: dados.pedido,
-        lojaPoli: dados.lojaPoli,
+        pedidoNf: dados.pedidoNf,
+        lojaPolimedica: dados.lojaPolimedica,
         dinheiroCheque: dados.dinheiroCheque || 0,
         troco: dados.troco || 0,
         vendedor: dados.vendedor,
@@ -221,7 +221,7 @@ export class RoteiroHome implements OnInit {
         entregue: dados.entregue,
         data: dados.data,
       }
-    }).sort((a, b) => String(b.cliente || '').localeCompare(String(a.cliente || '')))
+    }).sort((a, b) => String(b.data || '').localeCompare(String(a.data || '')))
     // console.log("Ordem: ", ordem);
     return ordem;
   };

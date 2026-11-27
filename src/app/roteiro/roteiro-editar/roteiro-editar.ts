@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { RoteiroService } from '../../services/roteiro-service';
-import { iClienteApi } from '../interface/api-response';
+import { iCliente } from '../interface/api-response';
 import { ButonComponent } from '../../components/buton-component/buton-component';
 
 @Component({
@@ -26,8 +26,8 @@ export class RoteiroEditar {
     bairro: new FormControl('', { validators: [Validators.required], nonNullable: true }),
     observacao: new FormControl('', { validators: [Validators.required], nonNullable: true }),
     cartao: new FormControl(0, { nonNullable: true }),
-    lojaPoli: new FormControl('', { validators: [Validators.required], nonNullable: true }),
-    pedido: new FormControl('', { nonNullable: true }),
+    lojaPolimedica: new FormControl('', { validators: [Validators.required], nonNullable: true }),
+    pedidoNf: new FormControl('', { nonNullable: true }),
     dinheiroCheque: new FormControl(0, { nonNullable: true }),
     troco: new FormControl(0, { nonNullable: true }),
     vendedor: new FormControl('', { validators: [Validators.required], nonNullable: true }),
@@ -57,7 +57,7 @@ export class RoteiroEditar {
     });
   }
 
-  carregaForm(result: iClienteApi) {
+  carregaForm(result: iCliente) {
   this.roteiroForm.patchValue({
       id: result.id,
       cliente: result.cliente,
@@ -65,8 +65,8 @@ export class RoteiroEditar {
       bairro: result.bairro,
       observacao: result.observacao,
       cartao: result.cartao || 0,
-      lojaPoli: result.lojaPoli,
-      pedido: result.pedido,
+      lojaPolimedica: result.lojaPolimedica,
+      pedidoNf: result.pedidoNf,
       dinheiroCheque: result.dinheiroCheque || 0,
       troco: result.troco || 0,
       vendedor: result.vendedor || '',

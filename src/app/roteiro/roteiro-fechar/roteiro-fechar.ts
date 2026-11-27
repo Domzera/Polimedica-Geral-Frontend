@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ButonComponent } from '../../components/buton-component/buton-component';
-import { iClienteApi } from '../interface/api-response';
+import { iCliente } from '../interface/api-response';
 import { RoteiroService } from '../../services/roteiro-service'
 
 @Component({
@@ -25,9 +25,9 @@ export class RoteiroFechar {
   trocoPoli: number = 0;
   cartaoPoli: number = 0;
   totalPoli: number = 0;
-  roteiros: iClienteApi[] = [];
+  roteiros: iCliente[] = [];
   periodo: string = '';
-  entregas: iClienteApi[] = [];
+  entregas: iCliente[] = [];
 
   constructor(
     private router: Router,
@@ -35,27 +35,27 @@ export class RoteiroFechar {
 
     private roteiroService: RoteiroService) {
     const navegacao = this.router.currentNavigation();
-    const dados = navegacao?.extras.state as { roteiros: iClienteApi[]; periodo: string };
+    const dados = navegacao?.extras.state as { roteiros: iCliente[]; periodo: string };
 
     if (dados) {
-      this.roteiros = dados['roteiros'].sort((a: iClienteApi, b: iClienteApi) => a.cidade.localeCompare(b.cidade) || a.bairro.localeCompare(b.bairro));
+      this.roteiros = dados['roteiros'].sort((a: iCliente, b: iCliente) => a.cidade.localeCompare(b.cidade) || a.bairro.localeCompare(b.bairro));
       this.periodo = dados['periodo'];
       
-      this.roteiros.forEach((item: iClienteApi) =>{
+      this.roteiros.forEach((item: iCliente) =>{
         if(item.periodo == this.periodo){
           this.dinheiro += item.dinheiroCheque!;
           this.troco += item.troco!;
           this.cartao += item.cartao!;
         }
         this.total = this.dinheiro + this.troco
-        if(item.lojaPoli == "Polimédica"){
+        if(item.lojaPolimedica == "Polimédica"){
           if(item.periodo == this.periodo){
           this.dinheiroPoli += item.dinheiroCheque!;
           this.trocoPoli += item.troco!;
           this.cartaoPoli += item.cartao!;
         }}
         this.totalPoli = this.dinheiroPoli + this.trocoPoli;        
-        if(item.lojaPoli == "Loja"){
+        if(item.lojaPolimedica == "Loja"){
           if(item.periodo == this.periodo){
           this.dinheiroLoja += item.dinheiroCheque!;
           this.trocoLoja += item.troco!;
@@ -66,7 +66,7 @@ export class RoteiroFechar {
     }
   }
 
-  Entregar(_roteiro: iClienteApi) {
+  Entregar(_roteiro: iCliente) {
 
     _roteiro.entregue = true;
     this.roteiroService.updateRoteiro(_roteiro.id, _roteiro).subscribe({

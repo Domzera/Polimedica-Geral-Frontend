@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { iClienteApi } from '../../roteiro/interface/api-response';
+import { iCliente } from '../../roteiro/interface/api-response';
 import { CurrencyPipe } from '@angular/common';
 
 @Component({
@@ -9,5 +9,5 @@ import { CurrencyPipe } from '@angular/common';
   templateUrl: './table-pesquisa.html',
 })
 export class TablePesquisa {
-  @Input() pesquisa: iClienteApi[] = [];
+  @Input() pesquisa: iCliente[] = [];
 }

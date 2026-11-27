@@ -1,5 +1,5 @@
 <div class="table-body">
-    <form [formGroup]="roteiroForm" (ngSubmit)="roteiroSubmit()">
+    <form [formGroup]="roteiroForm">
         <div>
             <h2>Adicionar ao Roteiro</h2>
         </div>
@@ -70,11 +70,11 @@
             <tr>
                 <th>Loja/Poli</th>
                 <td>
-                    <select id="opcoes" name="opcoes" formControlName="lojaPoli">
+                    <select id="opcoes" name="opcoes" formControlName="lojaPolimedica">
                         <option value="Loja">Loja</option>
                         <option value="Polimédica">Polimédica</option>
                     </select>
-                    @if( roteiroForm.get('lojaPoli')?.hasError('required')){
+                    @if( roteiroForm.get('lojaPolimedica')?.hasError('required')){
                     <p class="perror">A descrição é obrigatória!</p>
                     }@else {
                     <p class="pok">OK</p>
@@ -83,7 +83,7 @@
             </tr>
             <tr>
                 <th>Pedido</th>
-                <td><input type="text" formControlName="pedido"></td>
+                <td><input type="text" formControlName="pedidoNf"></td>
             </tr>
             <tr>
                 <th>Dinheiro</th>
@@ -92,6 +92,29 @@
             <tr>
                 <th>Troco</th>
                 <td><input type="number" formControlName="troco"></td>
+            </tr>
+            <tr>
+                <th>Periodo</th>
+                <td>
+                    <select id="opcoes" name="opcoes" formControlName="periodo">
+                        <option value="1">Entregas antes das 10:00h</option>
+                        <option value="2">Entregas depois das 10:30h</option>
+                        <option value="3">Entregas depois das 13:30h</option>
+                        <option value="4">Entregas finais</option>
+                        <option value="5">Entregas EXTRAS</option>
+                    </select>
+                    @if( roteiroForm.get('periodo')?.hasError('required')){
+                    <p class="perror">O periodo é obrigatóio!</p>
+                    }@else {
+                    <p class="pok">OK</p>
+                    }
+                </td>
+            </tr>
+            <tr>
+                <th>Data</th>
+                <td>
+                    <input type="date" id="novaData" formControlName="data">
+                </td>
             </tr>
             <tr>
                 <th>Vendedor</th>
@@ -133,7 +156,7 @@
             </tr>
             <tr>
                 <br>
-                <app-buton-component intext="Salvar" (click)="roteiroSubmit()" />
+                <app-buton-component (onClick)="roteiroSubmit()" intext="Salvar" />
             </tr>
         </table>
     </form>

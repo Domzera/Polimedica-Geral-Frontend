@@ -26,11 +26,21 @@ export class RoteiroAdd {
       });
     }
     console.log("Submi => ", this.roteiroForm.value);
-    this.roteiroAddService.addRoteiro(this.roteiroForm.getRawValue());
-    setTimeout(() => {
-      this.ZeraForm();
-    }, 2000
-    );
+    this.roteiroAddService.addRoteiro(this.roteiroForm.getRawValue()).subscribe({
+    next: (resposta) => {
+      console.log('Salvo com sucesso:', resposta);
+      this.ZeraForm(); // Limpa o formulário apenas após confirmar o salvamento
+    },
+    error: (erro) => {
+      console.error('Erro ao salvar no servidor:', erro);
+    }
+  });
+    
+    // ;
+    // setTimeout(() => {
+    //   this.ZeraForm();
+    // }, 2000
+    // );
   }
 
 
@@ -41,8 +51,8 @@ export class RoteiroAdd {
     bairro: new FormControl('', { validators: [Validators.required], nonNullable: true }),
     observacao: new FormControl('', { validators: [Validators.required], nonNullable: true }),
     cartao: new FormControl(0, { nonNullable: true }),
-    lojaPoli: new FormControl('', { validators: [Validators.required], nonNullable: true }),
-    pedido: new FormControl('',{ nonNullable: true }),
+    lojaPolimedica: new FormControl('', { validators: [Validators.required], nonNullable: true }),
+    pedidoNf: new FormControl('',{ nonNullable: true }),
     dinheiroCheque: new FormControl(0, { nonNullable: true }),
     troco: new FormControl(0, { nonNullable: true }),
     vendedor: new FormControl('', { validators: [Validators.required], nonNullable: true }),
@@ -60,8 +70,8 @@ export class RoteiroAdd {
       bairro: '',
       observacao: '',
       cartao: 0,
-      lojaPoli: '',
-      pedido: '',
+      lojaPolimedica: '',
+      pedidoNf: '',
       dinheiroCheque: 0,
       troco: 0,
       vendedor: '',

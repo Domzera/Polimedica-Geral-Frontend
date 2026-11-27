@@ -43,8 +43,8 @@
                     <th class="item">{{ item.observacao }}</th>
                     <th class="item">@if(item && item.cartao !== undefined && item.cartao !== null && item.cartao !==
                         0){ {{ item.cartao | currency:'BRL' }} } @else{ - }</th>
-                    <th class="item">{{ item.lojaPoli }}</th>
-                    <th class="item">{{ item.pedido }}</th>
+                    <th class="item">{{ item.lojaPolimedica }}</th>
+                    <th class="item">{{ item.pedidoNf }}</th>
                     <th class="item">@if(item && item.dinheiroCheque !== undefined && item.dinheiroCheque !== null &&
                         item.dinheiroCheque !== 0){ {{ item.dinheiroCheque | currency:'BRL' }} } @else{ - }</th>
                     <th class="item">@if(item && item.troco !== undefined && item.troco !== null && item.troco !== 0 ){

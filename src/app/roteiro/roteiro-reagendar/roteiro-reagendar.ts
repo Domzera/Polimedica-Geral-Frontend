@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
-import { iClienteApi } from '../interface/api-response';
+import { iCliente } from '../interface/api-response';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -14,7 +14,7 @@ import { ButonComponent } from '../../components/buton-component/buton-component
 })
 export class RoteiroReagendar {
 
-  roteiro?: iClienteApi;
+  roteiro?: iCliente;
   dataSelecionada: string = '';
 
   constructor(

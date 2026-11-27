@@ -6,16 +6,16 @@ export interface ApiResponse<T> {
   jsonSerializerOptions?: unknown;
 }
 
-// Formato exato do objeto que vem dentro de 'value' na API
-export interface iClienteApi {
+// Sua interface atual usada nos componentes e na tabela
+export interface iCliente {
   id: number;
   cliente: string; // Na API vem como -cliente-
   cidade: string;
   bairro: string;
   observacao: string;
   cartao: number;
-  lojaPoli: string;
-  pedido: string;
+  lojaPolimedica: string;
+  pedidoNf: string;
   dinheiroCheque: number;
   troco: number;
   periodo: string;
@@ -24,19 +24,3 @@ export interface iClienteApi {
   entregue: boolean;
   data: string;
 }
-
-// Sua interface atual usada nos componentes e na tabela
-// export interface iCliente {
-//   nome: string;
-//   cidade: string;
-//   bairro: string;
-//   observacao: string;
-//   cartao: number;
-//   lojaPoli: string;
-//   pedido: string;
-//   dinheiro: number;
-//   troco: number;
-//   periodo: string;
-//   vendedor: string;
-//   responsavel: string;
-// }

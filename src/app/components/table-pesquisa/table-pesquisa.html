@@ -2,6 +2,7 @@
   <thead>
     <tr>
       <th>Cliente</th>
+      <th>Data</th>
       <th>Cidade</th>
       <th>Bairro</th>
       <th>Observação</th>
@@ -15,11 +16,12 @@
     @for (cliente of pesquisa; track $index) {
       <tr>
         <td>{{ cliente.cliente }}</td>
+        <td>{{ cliente.data}}</td>
         <td>{{ cliente.cidade }}</td>
         <td>{{ cliente.bairro }}</td>
         <td>{{ cliente.observacao }}</td>
         <td>{{ cliente.cartao === 0 ? "" : cliente.cartao | currency:'BRL' }}</td>
-        <td>{{ cliente.pedido }}</td>
+        <td>{{ cliente.pedidoNf }}</td>
         <td>{{ cliente.dinheiroCheque === 0 ? "" : cliente.dinheiroCheque | currency:'BRL' }}</td>
         <td>{{ cliente.troco === 0 ? "" : cliente.troco | currency:'BRL' }}</td>
       </tr>

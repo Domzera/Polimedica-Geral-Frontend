@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, Input } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
-import { iClienteApi } from '../../roteiro/interface/api-response';
+import { iCliente } from '../../roteiro/interface/api-response';
 import { RouterLink } from '@angular/router';
 import { ButonComponent } from '../buton-component/buton-component';
 import { RoteiroService } from '../../services/roteiro-service'
@@ -12,7 +12,7 @@ import { RoteiroService } from '../../services/roteiro-service'
   templateUrl: './table-roteiro.html',
 })
 export class TableRoteiro {
- @Input() clientes: iClienteApi[] = [];
+ @Input() clientes: iCliente[] = [];
    id!: number;
 
  constructor(
