@@ -12,3 +12,21 @@ th, td {
 tr:nth-child(even) {
   background-color: rgb(166, 243, 166);
 }
+
+.cliente {
+  white-space: nowrap; /* Impede que os botões caiam para a linha de baixo */
+  width: 240px;        /* Garante espaço suficiente se estiver usando table-layout: fixed */
+}
+
+/* Faz as divs filhas diretas ficarem lado a lado em vez de empilhadas */
+.cliente > div {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-right: 8px;   /* Espaçamento entre os botões */
+}
+
+/* Remove a margem do último botão para não sobrar espaço à direita */
+.cliente > div:last-child {
+  margin-right: 0;
+}

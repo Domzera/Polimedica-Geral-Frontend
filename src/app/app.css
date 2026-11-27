@@ -3,3 +3,9 @@
     display: flex;
     justify-content: center;
 }
+
+input, select {
+    border: none;
+    font-size: 20px;
+    width: 450px;
+}

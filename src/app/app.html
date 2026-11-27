@@ -4,10 +4,14 @@
         <br>
     </div>
     <div class="home">
-        <button>Roteiro</button>
-        <button>Vendas</button>
+        <div [routerLink]="['/roteiro/']">
+            <app-buton-component intext="Roteiro" />
+        </div>
+        <div [routerLink]="['/vendas/']">
+            <app-buton-component intext="Vendas" />
+        </div>
     </div>
     <div>
-        <app-roteiro-home></app-roteiro-home>
+        <router-outlet />
     </div>
 </div>

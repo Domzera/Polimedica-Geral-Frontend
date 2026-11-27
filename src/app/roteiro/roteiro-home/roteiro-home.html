@@ -1,13 +1,13 @@
 <div>
-    <table>
-        <td style="width: 40%;">
+    <table class="navTab">
+        <td>
             <div>
                 <div>
                     <h2>Data do roteiro: {{ dataSelecionada | date: 'dd/MM/yyyy' }}</h2>
 
                     <!-- Vincula ao FormGroup correto: 'data' -->
-                    <div [formGroup]="date">
-                        <label for="novaData">Escolha outra data de roteiro</label><br>
+                    <div [formGroup]="date" class="pesquisa">
+                        <label for="novaData">Escolha outra data de roteiro</label>
 
                         <!-- formControlName alterado para o nome correto declarado no TS: 'dataSelecionada' -->
                         <input type="date" id="novaData" formControlName="dataSelecionada">
@@ -16,25 +16,25 @@
                 </div>
             </div>
         </td>
-        <td style="width: 40%;">
+        <td>
             <h2>Pesquisas</h2>
             <div>
                 <div class="pesquisa">
-                    <label for="pesquisaNome">Por nome: </label><br>
+                    <label for="pesquisaNome">Por nome: </label>
                     <input type="text" id="pesquisaNome" [(ngModel)]="pesquisaNome" placeholder="Cliente">
                 </div>
                 <div class="pesquisa">
-                    <label for="pesquisaPedido">Por Pedido ou Orçamento: </label><br>
+                    <label for="pesquisaPedido">Por Pedido ou Orçamento: </label>
                     <input type="text" id="pesquisaPedido" [(ngModel)]="pesquisaPedido"
                         placeholder="nº Pedido/Orçamento">
                 </div>
-                <div>
+                <div class="pesquisa">
                     <app-buton-component intext="Pesquisar" (click)="pesquisar()" />
                 </div>
             </div>
         </td>
-        <td style="width: 20%;">
-            <h4>Quantidades de entregas por periodo:</h4>
+        <td>
+            <h2>Entregas por periodo:</h2>
             @if(periodo1.length >= 1){<p>Entregas antes das 10:00h => {{periodo1.length}}</p>}
             @if(periodo2.length >= 1){<p>Entregas depois das 10:30h => {{periodo2.length}}</p>}
             @if(periodo3.length >= 1){<p>Entregas depois das 13:30h => {{periodo3.length}}</p>}
@@ -42,38 +42,81 @@
             @if(periodo5.length >= 1){<p>Entregas EXTRAS => {{periodo5.length}}</p>}
         </td>
     </table>
+    <div>
+        <div routerLink="/roteiro/adicionar"><app-buton-component intext="Adicionar ao Roteiro" /></div>
+    </div>
     @if(listaPesquisa.length >=1) {
-        <app-table-pesquisa [pesquisa]="listaPesquisa"></app-table-pesquisa>
-    } 
-         @else if(listaClientes.length >= 1){
+    <app-table-pesquisa [pesquisa]="listaPesquisa"></app-table-pesquisa>
+    }
+    @else if(listaClientes.length >= 1){
     <div>
         @if(periodo1.length >= 1){
         <div>
-            <h2>Entregas antes das 10:00h</h2>
+            <div class="titulos">
+                <h2>Entregas antes das 10:30h</h2>
+                <div [routerLink]="['/roteiro/imprimir/']" [state]="{roteiros: todosRoteiros, periodo: '1'}">
+                    <app-buton-component intext="Imprimir" />
+                </div>
+                <div [routerLink]="['/roteiro/fechar/']" [state]="{roteiros: todosRoteiros, periodo: '1'}">
+                    <app-buton-component intext="Fechar" />
+                </div>
+            </div>
             <app-table-roteiro [clientes]="periodo1"></app-table-roteiro>
         </div>
         }
         @if(periodo2.length >= 1){
         <div>
-            <h2>Entregas depois das 10:30h</h2>
+            <div class="titulos">
+                <h2>Entregas depois das 10:30h</h2>
+                <div [routerLink]="['/roteiro/imprimir/']" [state]="{roteiros: todosRoteiros, periodo: '2'}">
+                    <app-buton-component intext="Imprimir"/>
+                </div>
+                <div [routerLink]="['/roteiro/fechar/']" [state]="{roteiros: todosRoteiros, periodo: '2'}">
+                    <app-buton-component intext="Fechar" />
+                </div>
+            </div>
             <app-table-roteiro [clientes]="periodo2"></app-table-roteiro>
         </div>
         }
         @if(periodo3.length >= 1){
         <div>
-            <h2>Entregas depois das 13:30h</h2>
+            <div class="titulos">
+                <h2>Entregas depois das 13:30h</h2>
+                <div [routerLink]="['/roteiro/imprimir/']" [state]="{roteiros: todosRoteiros, periodo: '3'}">
+                    <app-buton-component intext="Imprimir" />
+                </div>
+                <div [routerLink]="['/roteiro/fechar/']" [state]="{roteiros: todosRoteiros, periodo: '3'}">
+                    <app-buton-component intext="Fechar" />
+                </div>
+            </div>
             <app-table-roteiro [clientes]="periodo3"></app-table-roteiro>
         </div>
         }
         @if(periodo4.length >= 1){
         <div>
-            <h2>Entregas finais</h2>
+            <div class="titulos">
+                <h2>Entregas finais</h2>
+                <div [routerLink]="['/roteiro/imprimir/']" [state]="{roteiros: todosRoteiros, periodo: '4'}">
+                    <app-buton-component intext="Imprimir" />
+                </div>
+                <div [routerLink]="['/roteiro/fechar/']" [state]="{roteiros: todosRoteiros, periodo: '4'}">
+                    <app-buton-component intext="Fechar" />
+                </div>
+            </div>
             <app-table-roteiro [clientes]="periodo4"></app-table-roteiro>
         </div>
         }
         @if(periodo5.length >= 1){
         <div>
-            <h2>Entregas EXTRAS</h2>
+            <div class="titulos">
+                <h2>Entregas EXTRAS</h2>
+                <div [routerLink]="['/roteiro/imprimir/']" [state]="{roteiros: todosRoteiros, periodo: '5'}">
+                    <app-buton-component intext="Imprimir" />
+                </div>
+                <div [routerLink]="['/roteiro/fechar/']" [state]="{roteiros: todosRoteiros, periodo: '5'}">
+                    <app-buton-component intext="Fechar" />
+                </div>
+            </div>
             <app-table-roteiro [clientes]="periodo5"></app-table-roteiro>
         </div>
         }

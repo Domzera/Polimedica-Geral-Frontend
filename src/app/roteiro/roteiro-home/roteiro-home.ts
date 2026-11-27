@@ -1,34 +1,37 @@
 import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
-import { TableRoteiro } from '../../components/table-roteiro/table-roteiro';
-import { ApiResponse, iCliente, iClienteApi } from '../interface/api-response';
+import { ApiResponse, iClienteApi } from '../interface/api-response';
 import { RoteiroService } from '../../services/roteiro-service';
-import { DatePipe } from '@angular/common';
 import { FormsModule, FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ButonComponent } from '../../components/buton-component/buton-component';
 import { TablePesquisa } from '../../components/table-pesquisa/table-pesquisa';
+import { TableRoteiro } from '../../components/table-roteiro/table-roteiro';
+import { DatePipe } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
-  imports: [TableRoteiro, DatePipe, FormsModule, ReactiveFormsModule, ButonComponent, TablePesquisa],
+  imports: [FormsModule, ReactiveFormsModule, ButonComponent, TablePesquisa, TableRoteiro, DatePipe, RouterLink],
   selector: 'app-roteiro-home',
   styleUrl: './roteiro-home.css',
   templateUrl: './roteiro-home.html',
 })
 export class RoteiroHome implements OnInit {
   private readonly Service = inject(RoteiroService);
+  private readonly router = inject(Router);
 
-  lcliente!: iCliente[]; // Recebe a lista completa dos roteiros do dia
+  lcliente!: iClienteApi[]; // Recebe a lista completa dos roteiros do dia
   dataSelecionada: Date = new Date();//Data inicial
-  listaClientes: iCliente[] = [];
-  listaPesquisa: iCliente[] = [];
+  listaClientes: iClienteApi[] = [];
+  listaPesquisa: iClienteApi[] = [];
+  todosRoteiros: iClienteApi[] = [];
   pesquisaNome: string = '';
   pesquisaPedido: string = '';
 
   //Separa a lista por periodo para mostrar no HTML
-  periodo1: iCliente[] = [];
-  periodo2: iCliente[] = [];
-  periodo3: iCliente[] = [];
-  periodo4: iCliente[] = [];
-  periodo5: iCliente[] = [];
+  periodo1: iClienteApi[] = [];
+  periodo2: iClienteApi[] = [];
+  periodo3: iClienteApi[] = [];
+  periodo4: iClienteApi[] = [];
+  periodo5: iClienteApi[] = [];
 
   date = new FormGroup({
     dataSelecionada: new FormControl<string | null>(null) // Input date nativo usa string (YYYY-MM-DD)
@@ -37,6 +40,15 @@ export class RoteiroHome implements OnInit {
   constructor(
     private _cdr: ChangeDetectorRef
   ) { }
+
+  imprimirRoteiro(numeroPeriodo: string): void {
+    this.router.navigate(['/roteiro/imprimir'], {
+      state: {
+        roteiros: this.todosRoteiros, // Envia o result.value completo
+        periodo: numeroPeriodo        // Envia qual período deve ser filtrado na impressão
+      }
+    });
+  }
 
   ngOnInit(): void {
     this.buscaRoteiros(this.dataSelecionada);
@@ -59,22 +71,31 @@ export class RoteiroHome implements OnInit {
         this.periodo4 = [];
         this.periodo5 = [];
 
+        // console.log("Result = ", result.value); // este result aqui!
+        this.todosRoteiros = result.value || [];
+
         const dadosClientes = result.value;
 
         if (dadosClientes && Array.isArray(dadosClientes)) {
-          this.listaClientes = dadosClientes.map((clienteS: iClienteApi): iCliente => {
+          this.listaClientes = dadosClientes.map((clienteS: iClienteApi): iClienteApi => {
             return {
-              nome: clienteS.cliente,
+              id: clienteS.id,
+              cliente: clienteS.cliente,
               cidade: clienteS.cidade,
               bairro: clienteS.bairro,
               observacao: clienteS.observacao,
               cartao: clienteS.cartao,
+              lojaPoli: clienteS.lojaPoli,
               pedido: clienteS.pedido,
-              dinheiro: clienteS.dinheiroCheque,
+              dinheiroCheque: clienteS.dinheiroCheque,
               troco: clienteS.troco,
-              periodo: clienteS.periodo
+              vendedor: clienteS.vendedor,
+              responsavel: clienteS.responsavel,
+              periodo: clienteS.periodo,
+              entregue: clienteS.entregue,
+              data: clienteS.data
             };
-          }).sort((a, b) => a.nome.localeCompare(b.nome));
+          }).sort((a, b) => a.cliente.localeCompare(b.cliente));
 
           this.listaClientes.forEach((cliente) => {
             switch (cliente.periodo) {
@@ -85,6 +106,7 @@ export class RoteiroHome implements OnInit {
               case '5': this.periodo5.push(cliente); break;
             }
           });
+
           this._cdr.detectChanges();
         } else {
           this.listaClientes = [];
@@ -106,9 +128,9 @@ export class RoteiroHome implements OnInit {
     if (nome) {
       this.Service.getCliente(nome).subscribe({
         next: (result: ApiResponse<iClienteApi>) => {
-          
+
           const nomes = Array.isArray(result?.value) ? result.value : [];
-          
+
           if (nomes.length > 0 && Array.isArray(nomes)) {
             this.listaClientes = [];
             this.listaPesquisa = this.ordena(nomes);
@@ -176,24 +198,30 @@ export class RoteiroHome implements OnInit {
     }
   }
 
-  ordena(nomes: iClienteApi[]) {
+  ordena(clientes: iClienteApi[]) {
 
-    const ordem = nomes.map((dados: iClienteApi) => {
+    const ordem = clientes.map((dados: iClienteApi) => {
       return {
-        nome: dados.cliente,
+        id: dados.id,
+        cliente: dados.cliente,
         cidade: dados.cidade,
         bairro: dados.bairro,
         observacao: dados.observacao,
         cartao: dados.cartao || 0,
         pedido: dados.pedido,
-        dinheiro: dados.dinheiroCheque || 0,
+        lojaPoli: dados.lojaPoli,
+        dinheiroCheque: dados.dinheiroCheque || 0,
         troco: dados.troco || 0,
+        vendedor: dados.vendedor,
+        responsavel: dados.responsavel,
         periodo: dados.periodo == '1' ? "Entregas antes das 10:00h" :
           dados.periodo == '2' ? "Entregas depois das 10:30h" :
-          dados.periodo == '3' ? "Entregas depois das 13:30h" :
-          dados.periodo == '4' ? "Entregas finais" : "Entregas EXTRAS",
+            dados.periodo == '3' ? "Entregas depois das 13:30h" :
+              dados.periodo == '4' ? "Entregas finais" : "Entregas EXTRAS",
+        entregue: dados.entregue,
+        data: dados.data,
       }
-    }).sort((a, b) => String(b.nome || '').localeCompare(String(a.nome || '')))
+    }).sort((a, b) => String(b.cliente || '').localeCompare(String(a.cliente || '')))
     // console.log("Ordem: ", ordem);
     return ordem;
   };

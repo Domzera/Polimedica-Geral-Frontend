@@ -1,0 +1,29 @@
+.pesquisa {
+    display: flex;
+    flex-direction: column; /* Coloca o label em cima e o input embaixo */
+    gap: 2px;               /* Espaço exato entre o label e o input */
+    margin-top: 8px;    /* Espaço entre o primeiro campo e o segundo */
+}
+
+.titulos {
+    display: flex;
+    /* Coloca os itens filhos lado a lado */
+    align-items: center;
+    /* Alinha o texto e os botões verticalmente no meio */
+    gap: 12px;
+}
+
+.navTab {
+    width: 90%;
+    margin: 0 auto;
+}
+
+input, select {
+    border: 1px solid;
+    font-size: 18px;
+    width: 350px;
+}
+
+label {
+    font-size: 18px;
+}

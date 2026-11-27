@@ -6,27 +6,49 @@
       <th>Bairro</th>
       <th>Observação</th>
       <th>Cartão</th>
+      <th>Loja/Poli</th>
       <th>Pedido</th>
       <th>Dinheiro</th>
       <th>Troco</th>
+      <th>Vendedor</th>
+      <th>Responsavel</th>
+      <th style="text-align: center;">Ações</th>
     </tr>
   </thead>
   <tbody>
     @for (cliente of clientes; track $index) {
-      <tr>
-        <td>{{ cliente.nome }}</td>
-        <td>{{ cliente.cidade }}</td>
-        <td>{{ cliente.bairro }}</td>
-        <td>{{ cliente.observacao }}</td>
-        <td>{{ cliente.cartao === 0 ? "" : cliente.cartao | currency:'BRL' }}</td>
-        <td>{{ cliente.pedido }}</td>
-        <td>{{ cliente.dinheiro === 0 ? "" : cliente.dinheiro | currency:'BRL' }}</td>
-        <td>{{ cliente.troco === 0 ? "" : cliente.troco | currency:'BRL' }}</td>
-      </tr>
+    <tr>
+      <td>{{ cliente.cliente }}</td>
+      <td>{{ cliente.cidade }}</td>
+      <td>{{ cliente.bairro }}</td>
+      <td>{{ cliente.observacao }}</td>
+      <td>{{ cliente.cartao === 0 ? "" : cliente.cartao | currency:'BRL' }}</td>
+      <td>{{ cliente.lojaPoli }}</td>
+      <td>{{ cliente.pedido }}</td>
+      <td>{{ cliente.dinheiroCheque === 0 ? "" : cliente.dinheiroCheque | currency:'BRL' }}</td>
+      <td>{{ cliente.troco === 0 ? "" : cliente.troco | currency:'BRL' }}</td>
+      <td>{{ cliente.vendedor }}</td>
+      <td>{{ cliente .responsavel }}</td>
+      <td class="cliente" style="text-align: center;">
+        @if(cliente.entregue == false){
+        <div routerLink="/roteiro/reagendar/{{ cliente.id }}">
+          <app-buton-component intext="Reagendar"></app-buton-component>
+        </div>
+        <div routerLink="/roteiro/editar/{{ cliente.id }}">
+          <app-buton-component intext="Editar" />
+        </div>
+        <div>
+          <app-buton-component intext="Apagar" (onClick)="confirmaDelete(cliente.id)"></app-buton-component>
+        </div>
+        } @else {
+        <div>OK</div>
+        }
+      </td>
+    </tr>
     } @empty {
-      <tr>
-        <td colspan="9">Nenhum cliente encontrado para este roteiro.</td>
-      </tr>
+    <tr>
+      <td colspan="9">Nenhum cliente encontrado para este roteiro.</td>
+    </tr>
     }
   </tbody>
 </table>

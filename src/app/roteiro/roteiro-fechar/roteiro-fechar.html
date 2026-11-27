@@ -1,0 +1,103 @@
+<div class="print_body">
+    <div class="printable">
+        <div>
+            <h2>Roteiro de Entregas</h2>
+            @if(periodo == '1'){
+            <h3>Entregas antes das 10:00h</h3>
+            }
+            @if(periodo == '2'){
+            <h3>Entregas depois das 10:30h</h3>
+            }
+            @if(periodo == '3'){
+            <h3>Entregas depois das 13:30h</h3>
+            }
+            @if(periodo == '4'){
+            <h3>Entregas finais</h3>
+            }
+            @if(periodo == '5'){
+            <h3>Entregas EXTRAS</h3>
+            }
+        </div>
+        <div>
+            <table>
+                <tr class="roteiro-print">
+                    <th>Cliente</th>
+                    <th>Cidade</th>
+                    <th>Bairro</th>
+                    <th>Observação</th>
+                    <th>Cartão</th>
+                    <th>Loja/Poli</th>
+                    <th>Pedido/NF</th>
+                    <th>Dinheiro</th>
+                    <th>Troco</th>
+                    <th>Vendedora</th>
+                    <th>Responsavel</th>
+                    <th>Entregue</th>
+                </tr>
+                @for (item of roteiros; track item) {
+                @if(item.periodo == periodo){
+                <tr>
+                    <th class="item">{{ item.cliente }}</th>
+                    <th class="item">{{ item.cidade }}</th>
+                    <th class="item">{{ item.bairro }}</th>
+                    <th class="item">{{ item.observacao }}</th>
+                    <th class="item">@if(item && item.cartao !== undefined && item.cartao !== null && item.cartao !==
+                        0){ {{ item.cartao | currency:'BRL' }} } @else{ - }</th>
+                    <th class="item">{{ item.lojaPoli }}</th>
+                    <th class="item">{{ item.pedido }}</th>
+                    <th class="item">@if(item && item.dinheiroCheque !== undefined && item.dinheiroCheque !== null &&
+                        item.dinheiroCheque !== 0){ {{ item.dinheiroCheque | currency:'BRL' }} } @else{ - }</th>
+                    <th class="item">@if(item && item.troco !== undefined && item.troco !== null && item.troco !== 0 ){
+                        {{ item.troco | currency:'BRL' }} } @else{ - }</th>
+                    <th class="item">{{ item.vendedor }}</th>
+                    <th class="item">{{ item.responsavel }}</th>
+                    <th class="item">
+                        @if(item.entregue == false){
+                    <th style="border: none;"><app-buton-component (click)="Entregar(item)" intext="Entregue" /></th>
+                    }@else {<th class="item botao">OK</th>}
+
+                </tr>
+                }
+                }
+            </table>
+        </div>
+        <br>
+        <div>
+            <table class="tabela-fechamento">
+                <tr>
+                    <th></th>
+                    <th>Dinheiro</th>
+                    <th>Troco</th>
+                    <th>Total</th>
+                    <th></th>
+                    <th>Cartão</th>
+                </tr>
+                <tr>
+                    <td>Loja</td>
+                    <td>{{ dinheiroLoja | currency:'BRL' }}</td>
+                    <td>{{ trocoLoja | currency:'BRL' }}</td>
+                    <td>{{ totalLoja | currency:'BRL' }}</td>
+                    <td></td>
+                    <td>{{ cartaoLoja | currency:'BRL' }}</td>
+                </tr>
+                <tr>
+                    <td>Polimédica</td>
+                    <td>{{ dinheiroPoli | currency:'BRL' }}</td>
+                    <td>{{ trocoPoli | currency:'BRL' }}</td>
+                    <td>{{ totalPoli | currency:'BRL' }}</td>
+                    <td></td>
+                    <td>{{ cartaoPoli | currency:'BRL' }}</td>
+                </tr>
+                <tr>
+                    <td>Total</td>
+                    <td>{{ dinheiro | currency:'BRL' }}</td>
+                    <td>{{ troco | currency:'BRL' }}</td>
+                    <td>{{ total | currency:'BRL' }}</td>
+                    <td></td>
+                    <td>{{ cartao | currency:'BRL' }}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <!-- <app-button-component (click)="Salvar()" intext="salvar" /> -->
+</div>

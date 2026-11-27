@@ -9,26 +9,34 @@ export interface ApiResponse<T> {
 // Formato exato do objeto que vem dentro de 'value' na API
 export interface iClienteApi {
   id: number;
-  cliente: string; // Na API vem como 'cliente'
+  cliente: string; // Na API vem como -cliente-
   cidade: string;
   bairro: string;
   observacao: string;
   cartao: number;
+  lojaPoli: string;
   pedido: string;
   dinheiroCheque: number;
   troco: number;
   periodo: string;
+  vendedor: string;
+  responsavel: string;
+  entregue: boolean;
+  data: string;
 }
 
 // Sua interface atual usada nos componentes e na tabela
-export interface iCliente {
-  nome: string;
-  cidade: string;
-  bairro: string;
-  observacao: string;
-  cartao: number;
-  pedido: string;
-  dinheiro: number;
-  troco: number;
-  periodo: string;
-}
+// export interface iCliente {
+//   nome: string;
+//   cidade: string;
+//   bairro: string;
+//   observacao: string;
+//   cartao: number;
+//   lojaPoli: string;
+//   pedido: string;
+//   dinheiro: number;
+//   troco: number;
+//   periodo: string;
+//   vendedor: string;
+//   responsavel: string;
+// }

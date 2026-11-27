@@ -14,13 +14,13 @@
   <tbody>
     @for (cliente of pesquisa; track $index) {
       <tr>
-        <td>{{ cliente.nome }}</td>
+        <td>{{ cliente.cliente }}</td>
         <td>{{ cliente.cidade }}</td>
         <td>{{ cliente.bairro }}</td>
         <td>{{ cliente.observacao }}</td>
         <td>{{ cliente.cartao === 0 ? "" : cliente.cartao | currency:'BRL' }}</td>
         <td>{{ cliente.pedido }}</td>
-        <td>{{ cliente.dinheiro === 0 ? "" : cliente.dinheiro | currency:'BRL' }}</td>
+        <td>{{ cliente.dinheiroCheque === 0 ? "" : cliente.dinheiroCheque | currency:'BRL' }}</td>
         <td>{{ cliente.troco === 0 ? "" : cliente.troco | currency:'BRL' }}</td>
       </tr>
     } @empty {

@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { ApiResponse, iClienteApi } from '../roteiro/interface/api-response';
 
 @Service()
@@ -29,6 +29,33 @@ export class RoteiroService {
     console.log('Busca por nome: ', cliente);
     const url = `${this._url}/name/${cliente}`;
     return this._http.get<ApiResponse<iClienteApi>>(url, { responseType: 'json' });
+  }
+
+  getRoteiroById(id:number): Observable<iClienteApi>{
+    const url = `${this._url}/${id}`;
+
+    return this._http
+    .get<{value: iClienteApi}>(url, {responseType: 'json'})
+    .pipe(map(resp => resp.value));
+  }
+
+
+  addRoteiro(roteiro: iClienteApi) {
+    const url = `${this._urlCrud}`;
+    
+    return this._http.post<iClienteApi>(url, roteiro, { responseType: 'text' });
+  }
+  
+  deleteRoteiro(id:number): Observable<number>{
+    const url = `${this._urlCrud}/${id}`;
+
+    return this._http.delete<number>(url, {responseType: 'json'});
+  }
+
+  updateRoteiro(id: number, dados: iClienteApi): Observable<iClienteApi> {
+    console.log('Dados enviados para atualização:', dados);
+    const url = `${this._urlCrud}/${id}`;
+    return this._http.put<iClienteApi>(url, dados, { responseType: 'text' });
   }
 
 
