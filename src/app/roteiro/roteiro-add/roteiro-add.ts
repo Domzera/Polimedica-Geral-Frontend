@@ -35,14 +35,7 @@ export class RoteiroAdd {
       console.error('Erro ao salvar no servidor:', erro);
     }
   });
-    
-    // ;
-    // setTimeout(() => {
-    //   this.ZeraForm();
-    // }, 2000
-    // );
   }
-
 
   roteiroForm = new FormGroup({
     id: new FormControl(0,{nonNullable:true}),

@@ -1,0 +1,50 @@
+<div class="table-body">
+    <form [formGroup]="vendasForm">
+        <div>
+            <h2>Adicionar ao Roteiro</h2>
+        </div>
+        <table>
+            <tr>
+                <th>Quantidade</th>
+                <td>
+                    <input type="number" formControlName="quantidade">
+                </td>
+            </tr>
+            <tr>
+                <th>Valor</th>
+                <td>
+                    <input type="number" formControlName="valor">
+                </td>
+            </tr>
+            <tr>
+                <th>Vendedora</th>
+                <td>
+                    <select id="opcoes" name="opcoes" formControlName="nome">
+                        <option value="Priscila">Priscila</option>
+                        <option value="Gisele">Gisele</option>
+                        <option value="Érica">Érica</option>
+                        <option value="Claudia">Claudia</option>
+                        <option value="Daniele">Daniele</option>
+                        <option value="Lilian">Lilian</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                    @if( vendasForm.get('nome')?.hasError('required')){
+                    <p class="perror">O nome da vendedora é obrigatóio!</p>
+                    }@else {
+                    <p class="pok">OK</p>
+                    }
+                </td>
+            </tr>
+            <tr>
+                <th>Data</th>
+                <td>
+                    <input type="date" id="data" formControlName="data">
+                </td>
+            </tr>
+            <tr>
+                <br>
+                <app-buton-component (onClick)="vendasSubmit()" intext="Salvar" />
+            </tr>
+        </table>
+    </form>
+</div>

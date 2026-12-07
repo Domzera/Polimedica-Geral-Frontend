@@ -9,3 +9,10 @@ input, select {
     font-size: 20px;
     width: 450px;
 }
+
+@media print {
+  /* Esconde o cabeçalho e os botões do app.component.html */
+  .home {
+    display: none !important;
+  }
+}

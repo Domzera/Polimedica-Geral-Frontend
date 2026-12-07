@@ -1,1 +1,36 @@
-<p>vendas-home works!</p>
+<div>
+    <table class="navTab">
+        <td>
+            <div>
+                <div>
+                    <h2>Mês de referencia: {{ dataSelecionada | date: 'MM/yyyy' }}</h2>
+                    <br>
+                </div>
+            </div>
+        </td>
+        <td>
+            <h2>Números</h2>
+            <div>
+                <div class="pesquisa">
+                    <h4>Meta</h4>
+                </div>
+                <div class="pesquisa">
+                    <h4>Atingido até agora</h4>
+                </div>
+
+            </div>
+        </td>
+        <td>
+            <div class="pesquisa">
+                <h4>Aões</h4>
+                <div routerLink="/vendas/adicionar">
+                    <app-buton-component intext="Adicionar" />
+                </div>
+                <div routerLink="/roteiro/editar/">
+                    <app-buton-component intext="Imprimir" />
+                </div>
+            </div>
+        </td>
+    </table>
+    <app-vendas-tabela-home></app-vendas-tabela-home>
+</div>

@@ -41,9 +41,8 @@ export class RoteiroService {
 
 
   addRoteiro(roteiro: iCliente) {
-    const url = `${this._urlCrud}`;
     
-    return this._http.post<iCliente>(url, roteiro, { responseType: 'text' });
+    return this._http.post<iCliente>(this._urlCrud, roteiro, { responseType: 'text' });
   }
   
   deleteRoteiro(id:number): Observable<number>{

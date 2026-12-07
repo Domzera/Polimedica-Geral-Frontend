@@ -1,3 +1,6 @@
+/* =========================================
+   ESTILOS DE TELA (NORMAL)
+   ========================================= */
 .print_body {
   display: flex;
   flex-direction: column;
@@ -5,19 +8,64 @@
   text-align: center;
   width: 100%;
 }
+
 .item {
-  font-weight:100;
+  font-weight: 100;
 }
-table, th, td {
-  margin:20px auto;
-  border: 1px solid black;
+
+table {
+  margin: 20px auto;
   border-collapse: collapse;
+  width: 100%;
+  max-width: 1200px;
+}
+
+th, td {
+  border: 1px solid black;
   font-size: 12px;
   padding: 5px;
+  text-align: left;
 }
-th{
-   text-align: left;
-}
+
 tr:nth-child(even) {
   background-color: #aff39c;
+}
+
+/* =========================================
+   ESTILOS DE IMPRESSÃO
+   ========================================= */
+@media print {
+  /* Remove completamente o botão e o cabeçalho da tela de impressão */
+  app-buton-component,
+  .nao-imprimir {
+    display: none !important;
+  }
+
+  /* Reseta o container principal para não atrapalhar o fluxo da folha */
+  .print_body,
+  .printable {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Ajusta a tabela para ocupar a folha limpa sem sobreposições */
+  .area-impressao {
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  table {
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Mantém a cor verde das linhas na impressão */
+  tr:nth-child(even) {
+    background-color: #aff39c !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }

@@ -1,0 +1,10 @@
+.linha-titulos {
+  display: flex;
+  align-items: center; /* Alinha verticalmente caso tenham tamanhos diferentes */
+  gap: 16px; /* Cria um espaço entre "Valor" e "Quantidade" */
+}
+
+/* Opcional: remove a margem padrão do h4 para não desalinha-los */
+.linha-titulos h4 {
+  margin: 0;
+}

@@ -43,7 +43,9 @@
         </td>
     </table>
     <div>
-        <div routerLink="/roteiro/adicionar"><app-buton-component intext="Adicionar ao Roteiro" /></div>
+        <div routerLink="/roteiro/adicionar">
+            <app-buton-component intext="Adicionar ao Roteiro" />
+        </div>
     </div>
     @if(listaPesquisa.length >=1) {
     <app-table-pesquisa [pesquisa]="listaPesquisa"></app-table-pesquisa>
