@@ -41,10 +41,10 @@ export class VendasHome implements OnInit {
   }
 
   buscaVendas(dataSelecionada: Date | string) {
+    this.fechamento = [];
     this.Service.getVendas(dataSelecionada).subscribe({
       next: (result) => {
         this.fechamento = result.dados; // Atualiza a variável com os dados retornados
-        console.log('Vendas encontradas:', result.dados);
         this._cdr.detectChanges();
       },
       error: (erro) => {

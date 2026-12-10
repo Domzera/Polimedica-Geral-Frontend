@@ -2,17 +2,19 @@
   <table>
     <thead>
       <tr>
+        <th>-</th>
         @for (titulo of nome; track titulo) {
-          <th colspan="3">{{ titulo }}</th>
+        <th colspan="2">{{ titulo }}</th>
         }
         <!-- Coluna extra no cabeçalho para o Total do Dia -->
         <th colspan="2">Total do Dia</th>
       </tr>
       <tr>
+        <th>Dia</th>
         @for (titulo of nome; track titulo) {
-          <th>Valor</th>
-          <th>Qtd.</th>
-          <th>Dia</th>
+        <th>Valor</th>
+        <th>Qtd.</th>
+        <!-- <th>Dia</th> -->
         }
         <th>Valor</th>
         <th>Qtd.</th>
@@ -21,26 +23,28 @@
 
     <tbody>
       @for (valoresDoDia of valor.slice(1); track $index; let diaIndex = $index) {
-        <tr>
-          @for (usuario of nome; track usuario; let userIdx = $index) {
-            <td>{{ valoresDoDia[userIdx] | currency:'BRL' }}</td>
-            <td>{{ quant[diaIndex + 1][userIdx] }}</td>
-            <td>{{ diaIndex + 1 }}</td>
-          }
-          <!-- Somatória do Dia (final da linha) -->
-          <td><strong>{{ totalDiaValor[diaIndex + 1] | currency:'BRL' }}</strong></td>
-          <td><strong>{{ totalDiaQuant[diaIndex + 1] }}</strong></td>
-        </tr>
+      <tr>
+        <!-- Coluna do Dia: renderizada apenas 1 vez por linha -->
+        <td>{{ diaIndex + 1 }}</td>
+        @for (usuario of nome; track usuario; let userIdx = $index) {
+        <td>{{ valoresDoDia[userIdx] | currency:'BRL' }}</td>
+        <td>{{ quant[diaIndex + 1][userIdx] }}</td>
+        }
+        <!-- Somatória do Dia (final da linha) -->
+        <td><strong>{{ totalDiaValor[diaIndex + 1] | currency:'BRL' }}</strong></td>
+        <td><strong>{{ totalDiaQuant[diaIndex + 1] }}</strong></td>
+      </tr>
       }
     </tbody>
 
     <!-- Rodapé com a Somatória Total por Vendedor e Total Geral -->
     <tfoot>
       <tr>
+        <td>-</td>
         @for (usuario of nome; track usuario; let userIdx = $index) {
-          <td><strong>{{ totalUsuarioValor[userIdx] | currency:'BRL' }}</strong></td>
-          <td><strong>{{ totalUsuarioQuant[userIdx] }}</strong></td>
-          <td>-</td>
+        <td><strong>{{ totalUsuarioValor[userIdx] | currency:'BRL' }}</strong></td>
+        <td><strong>{{ totalUsuarioQuant[userIdx] }}</strong></td>
+        <!-- <td>-</td> -->
         }
         <!-- Somatória Total Geral (canto inferior direito) -->
         <td><strong>{{ totalGeralValor | currency:'BRL' }}</strong></td>

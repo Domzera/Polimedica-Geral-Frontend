@@ -31,3 +31,6 @@ tr:nth-child(even) {
 .cliente > div:last-child {
   margin-right: 0;
 }
+tbody tr:hover {
+  background-color: #83e28f;
+}

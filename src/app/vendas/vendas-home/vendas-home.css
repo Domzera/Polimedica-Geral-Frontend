@@ -17,3 +17,10 @@
     margin-top: 8px;    /* Espaço entre o primeiro campo e o segundo */
     width: 50%; /* Garante que o input ocupe toda a largura disponível */
 }
+
+.container-tabela {
+  display: flex;
+  justify-content: center; /* Centraliza horizontalmente */
+  width: 100%;
+  margin-top: 20px; /* Opcional: dá um respiro em relação à tabela de cima */
+}

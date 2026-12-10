@@ -37,5 +37,12 @@
             </div>
         </td>
     </table>
-    <app-vendas-tabela-home [dados]="fechamento"></app-vendas-tabela-home>
+    <div class="container-tabela">
+        @if (fechamento && fechamento.length > 0) {
+        <app-vendas-tabela-home [dados]="fechamento"></app-vendas-tabela-home>
+        } @else {
+        <p>Sem lançamentos para este mês</p>
+        }
+    </div>
+    <br><br><br>
 </div>
