@@ -1,14 +1,14 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject, OnInit, Service } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit, Service } from '@angular/core';
 import { VendasTabelaHome } from '../components/vendas-tabela-home/vendas-tabela-home';
 import { RouterLink } from '@angular/router';
 import { ButonComponent } from '../../components/buton-component/buton-component';
 import { VendasInterface } from '../interface/vendas-interface';
 import { VendasService } from '../../services/vendas-service';
-import { ApiResponse } from '../../roteiro/interface/api-response';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
-  imports: [DatePipe, VendasTabelaHome, RouterLink, ButonComponent],
+  imports: [DatePipe, VendasTabelaHome, RouterLink, ButonComponent, ReactiveFormsModule],
   selector: 'app-vendas-home',
   styleUrl: './vendas-home.css',
   templateUrl: './vendas-home.html',
@@ -16,17 +16,36 @@ import { ApiResponse } from '../../roteiro/interface/api-response';
 export class VendasHome implements OnInit {
   private readonly Service = inject(VendasService);
 
-  dataSelecionada: Date = new Date();//Data inicial
+  fechamento: VendasInterface[] = []; // Garanta que a variável existe
+  dataSelecionada: Date | string = new Date(); // Para exibir no <h2>
 
-  fechamento: VendasInterface[] = [];
+  date = new FormGroup({
+    dataSelecionada: new FormControl<string | null>(null)
+  });
+
+  constructor(
+    private _cdr: ChangeDetectorRef,
+  ) { }
 
   ngOnInit(): void {
-    this.buscaVendas(this.dataSelecionada);
+    // 1. Faz a busca inicial ao abrir a tela
+    this.buscaVendas(new Date());
+
+    // 2. Escuta toda vez que o usuário mudar o mês no input
+    this.date.get('dataSelecionada')?.valueChanges.subscribe((novaData) => {
+      if (novaData) {
+        this.dataSelecionada = novaData; // Atualiza o título <h2>
+        this.buscaVendas(novaData);      // Busca os novos dados na API
+      }
+    });
   }
-  buscaVendas(dataSelecionada: Date) {
+
+  buscaVendas(dataSelecionada: Date | string) {
     this.Service.getVendas(dataSelecionada).subscribe({
       next: (result) => {
-        this.fechamento = result.value;
+        this.fechamento = result.dados; // Atualiza a variável com os dados retornados
+        console.log('Vendas encontradas:', result.dados);
+        this._cdr.detectChanges();
       },
       error: (erro) => {
         console.error('Erro ao buscar vendas:', erro);

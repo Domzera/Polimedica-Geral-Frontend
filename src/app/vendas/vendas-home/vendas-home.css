@@ -9,3 +9,11 @@
     width: 90%;
     margin: 0 auto;
 }
+
+.pesquisa {
+    display: flex;
+    flex-direction: column; /* Coloca o label em cima e o input embaixo */
+    gap: 2px;               /* Espaço exato entre o label e o input */
+    margin-top: 8px;    /* Espaço entre o primeiro campo e o segundo */
+    width: 50%; /* Garante que o input ocupe toda a largura disponível */
+}

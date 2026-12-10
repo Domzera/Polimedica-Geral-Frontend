@@ -2,9 +2,14 @@
     <table class="navTab">
         <td>
             <div>
-                <div>
+                <div class="pesquisa">
                     <h2>Mês de referencia: {{ dataSelecionada | date: 'MM/yyyy' }}</h2>
                     <br>
+                    <!-- Vincula ao FormGroup correto: 'data' -->
+                    <div [formGroup]="date" class="pesquisa">
+                        <label for="novaData">Escolha outra data de roteiro</label>
+                        <input type="month" id="novaData" formControlName="dataSelecionada">
+                    </div>
                 </div>
             </div>
         </td>
@@ -32,5 +37,5 @@
             </div>
         </td>
     </table>
-    <app-vendas-tabela-home></app-vendas-tabela-home>
+    <app-vendas-tabela-home [dados]="fechamento"></app-vendas-tabela-home>
 </div>

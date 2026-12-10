@@ -1,13 +1,13 @@
 <div class="table-body">
     <form [formGroup]="vendasForm">
         <div>
-            <h2>Adicionar ao Roteiro</h2>
+            <h2>Adicionar a Vendas</h2>
         </div>
         <table>
             <tr>
                 <th>Quantidade</th>
                 <td>
-                    <input type="number" formControlName="quantidade">
+                    <input type="number" formControlName="quantAtend">
                 </td>
             </tr>
             <tr>
@@ -19,26 +19,42 @@
             <tr>
                 <th>Vendedora</th>
                 <td>
-                    <select id="opcoes" name="opcoes" formControlName="nome">
-                        <option value="Priscila">Priscila</option>
-                        <option value="Gisele">Gisele</option>
-                        <option value="Érica">Érica</option>
-                        <option value="Claudia">Claudia</option>
-                        <option value="Daniele">Daniele</option>
-                        <option value="Lilian">Lilian</option>
-                        <option value="Outros">Outros</option>
+                    <select id="opcoes" name="opcoes" formControlName="userId">
+                        <option value="" disabled selected>Selecione uma opção...</option>
+                        <option value="0">Priscila</option>
+                        <option value="1">Gisele</option>
+                        <option value="2">Érica</option>
+                        <option value="3">Claudia</option>
+                        <option value="4">Daniele</option>
+                        <option value="5">Lilian</option>
+                        <option value="6">Outros</option>
                     </select>
-                    @if( vendasForm.get('nome')?.hasError('required')){
-                    <p class="perror">O nome da vendedora é obrigatóio!</p>
-                    }@else {
-                    <p class="pok">OK</p>
-                    }
+                </td>
+            </tr>
+            <tr>
+                <th> Vendedora Loja/Poli</th>
+                <td>
+                    <select id="userType" name="userType" formControlName="userType">
+                        <option value="" disabled selected>Selecione uma opção...</option>
+                        <option value="loja">Loja</option>
+                        <option value="poli">Poli</option>
+                    </select>
                 </td>
             </tr>
             <tr>
                 <th>Data</th>
                 <td>
                     <input type="date" id="data" formControlName="data">
+                </td>
+            </tr>
+            <tr>
+                <th> conta Loja/Poli</th>
+                <td>
+                    <select id="conta" name="conta" formControlName="conta">
+                        <option value="" disabled selected>Selecione uma opção...</option>
+                        <option value="loja">Loja</option>
+                        <option value="poli">Poli</option>
+                    </select>
                 </td>
             </tr>
             <tr>

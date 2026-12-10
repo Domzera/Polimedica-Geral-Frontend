@@ -1,4 +1,51 @@
 <div>
-    <h3>{{ nome }}</h3>
-    <app-vendas-individual [valor]="100" [quantidade]="5"></app-vendas-individual>
+  <table>
+    <thead>
+      <tr>
+        @for (titulo of nome; track titulo) {
+          <th colspan="3">{{ titulo }}</th>
+        }
+        <!-- Coluna extra no cabeçalho para o Total do Dia -->
+        <th colspan="2">Total do Dia</th>
+      </tr>
+      <tr>
+        @for (titulo of nome; track titulo) {
+          <th>Valor</th>
+          <th>Qtd.</th>
+          <th>Dia</th>
+        }
+        <th>Valor</th>
+        <th>Qtd.</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (valoresDoDia of valor.slice(1); track $index; let diaIndex = $index) {
+        <tr>
+          @for (usuario of nome; track usuario; let userIdx = $index) {
+            <td>{{ valoresDoDia[userIdx] | currency:'BRL' }}</td>
+            <td>{{ quant[diaIndex + 1][userIdx] }}</td>
+            <td>{{ diaIndex + 1 }}</td>
+          }
+          <!-- Somatória do Dia (final da linha) -->
+          <td><strong>{{ totalDiaValor[diaIndex + 1] | currency:'BRL' }}</strong></td>
+          <td><strong>{{ totalDiaQuant[diaIndex + 1] }}</strong></td>
+        </tr>
+      }
+    </tbody>
+
+    <!-- Rodapé com a Somatória Total por Vendedor e Total Geral -->
+    <tfoot>
+      <tr>
+        @for (usuario of nome; track usuario; let userIdx = $index) {
+          <td><strong>{{ totalUsuarioValor[userIdx] | currency:'BRL' }}</strong></td>
+          <td><strong>{{ totalUsuarioQuant[userIdx] }}</strong></td>
+          <td>-</td>
+        }
+        <!-- Somatória Total Geral (canto inferior direito) -->
+        <td><strong>{{ totalGeralValor | currency:'BRL' }}</strong></td>
+        <td><strong>{{ totalGeralQuant }}</strong></td>
+      </tr>
+    </tfoot>
+  </table>
 </div>

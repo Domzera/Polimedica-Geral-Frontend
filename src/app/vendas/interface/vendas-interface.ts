@@ -1,6 +1,25 @@
+export interface ApiResponse<T> {
+  sucesso: boolean;
+  mensagem: string;
+  dados: T;
+}
+
 export interface VendasInterface {
-    nome: string;
-    valor: number;
-    quantidade: number;
-    data?: string;
+  id?: number;
+  userId: number;
+  valor: number;
+  quantAtend: number;
+  data?: string;
+}
+
+export interface VendasDiarias {
+  userId: number;
+  valor: number;
+  quantAtend: number;
+  dia: number;
+}
+
+export interface vendasList {
+  valor: number;
+  quantidade: number;
 }

@@ -16,14 +16,26 @@ export class VendasAdd {
   ) { };
 
   vendasForm = new FormGroup({
-    nome: new FormControl('', { validators: [Validators.required], nonNullable: true }),
+    userId: new FormControl(0, { nonNullable: true }),
+    userType: new FormControl('', { nonNullable: true }),
     valor: new FormControl(0, { nonNullable: true }),
-    quantidade: new FormControl(0, { nonNullable: true }),
+    conta: new FormControl('', { nonNullable: true }),
+    quantAtend: new FormControl(0, { nonNullable: true }),
     data: new FormControl('', { nonNullable: true }),
   });
 
   vendasSubmit() {
     console.log("Submi => ", this.vendasForm.value);
+    let dataForm = this.vendasForm.value.data;
+
+    if (!dataForm) {
+      const hoje = new Date();
+      // Ajusta o fuso horário local para não correr o risco de pegar o dia seguinte à noite
+      const offset = hoje.getTimezoneOffset() * 60000;
+      dataForm = new Date(hoje.getTime() - offset).toISOString().split('T')[0];
+
+      this.vendasForm.patchValue({ data: dataForm });
+    }
 
     this.vendasService.addVendas(this.vendasForm.getRawValue()).subscribe({
       next: (resposta) => {
@@ -41,10 +53,12 @@ export class VendasAdd {
 
   ZeraForm() {
     this.vendasForm.setValue({
-      nome: '',
+      userId: 0,
       valor: 0,
-      quantidade: 0,
+      quantAtend: 0,
+      conta: '',
       data: '',
+      userType: '',
     });
   }
 
