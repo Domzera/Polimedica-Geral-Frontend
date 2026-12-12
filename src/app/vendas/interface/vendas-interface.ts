@@ -23,3 +23,8 @@ export interface vendasList {
   valor: number;
   quantidade: number;
 }
+
+export interface imeta {
+  data: string;
+  valor: number;
+}

@@ -40,6 +40,8 @@
             @if(periodo3.length >= 1){<p>Entregas depois das 13:30h => {{periodo3.length}}</p>}
             @if(periodo4.length >= 1){<p>Entregas finais => {{periodo4.length}}</p>}
             @if(periodo5.length >= 1){<p>Entregas EXTRAS => {{periodo5.length}}</p>}
+            @if((periodo1.length + periodo2.length +periodo3.length + periodo4.length + periodo5.length)>=1)
+                {<h3>Total de entregas do dia : {{ periodo1.length + periodo2.length +periodo3.length + periodo4.length + periodo5.length }}</h3>}
         </td>
     </table>
     <div>

@@ -22,20 +22,38 @@
     </thead>
 
     <tbody>
-      @for (valoresDoDia of valor.slice(1); track $index; let diaIndex = $index) {
+  @for (valoresDoDia of valor.slice(1); track $index; let diaIndex = $index) {
+    
+    <!-- Só renderiza a linha se o valor ou a quantidade total do dia for maior que zero -->
+    @if (totalDiaValor[diaIndex + 1] > 0 || totalDiaQuant[diaIndex + 1] > 0) {
       <tr>
         <!-- Coluna do Dia: renderizada apenas 1 vez por linha -->
         <td>{{ diaIndex + 1 }}</td>
+
         @for (usuario of nome; track usuario; let userIdx = $index) {
-        <td>{{ valoresDoDia[userIdx] | currency:'BRL' }}</td>
-        <td>{{ quant[diaIndex + 1][userIdx] }}</td>
+          <!-- Exibe '-' se o valor for 0 -->
+          <td>{{ valoresDoDia[userIdx] > 0 ? (valoresDoDia[userIdx] | currency:'BRL') : '-' }}</td>
+          
+          <!-- Exibe '-' se a quantidade for 0 -->
+          <td>{{ quant[diaIndex + 1][userIdx] > 0 ? quant[diaIndex + 1][userIdx] : '-' }}</td>
         }
+
         <!-- Somatória do Dia (final da linha) -->
-        <td><strong>{{ totalDiaValor[diaIndex + 1] | currency:'BRL' }}</strong></td>
-        <td><strong>{{ totalDiaQuant[diaIndex + 1] }}</strong></td>
+        <td>
+          <strong>
+            {{ totalDiaValor[diaIndex + 1] > 0 ? (totalDiaValor[diaIndex + 1] | currency:'BRL') : '-' }}
+          </strong>
+        </td>
+        <td>
+          <strong>
+            {{ totalDiaQuant[diaIndex + 1] > 0 ? totalDiaQuant[diaIndex + 1] : '-' }}
+          </strong>
+        </td>
       </tr>
-      }
-    </tbody>
+    }
+  }
+</tbody>
+<br>
 
     <!-- Rodapé com a Somatória Total por Vendedor e Total Geral -->
     <tfoot>
@@ -52,4 +70,5 @@
       </tr>
     </tfoot>
   </table>
+  @if(porcentagem>0){<h3>Atingido: {{ totalGeralValor/porcentagem | percent:'1.2' }}</h3>}
 </div>

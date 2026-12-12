@@ -1,0 +1,23 @@
+<div class="table-body">
+    <form [formGroup]="metaForm">
+        <div>
+            <h2>Adicionar ao Roteiro</h2>
+        </div>
+        <table>
+            <tr>
+                <th>Dinheiro</th>
+                <td><input type="number" formControlName="valor"></td>
+            </tr>
+            <tr>
+                <th>Data</th>
+                <td>
+                    <input type="date" id="novaData" formControlName="data">
+                </td>
+            </tr>
+            <tr>
+                <br>
+                <app-buton-component (onClick)="metaSubmit()" intext="Salvar" />
+            </tr>
+        </table>
+    </form>
+</div>

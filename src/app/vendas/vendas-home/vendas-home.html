@@ -14,32 +14,26 @@
             </div>
         </td>
         <td>
-            <h2>Números</h2>
-            <div>
+            <h2>Meta</h2>
                 <div class="pesquisa">
-                    <h4>Meta</h4>
-                </div>
-                <div class="pesquisa">
-                    <h4>Atingido até agora</h4>
-                </div>
+                    <h4>{{ valorMeta | currency:'BRL' }}</h4>
 
-            </div>
+                </div>
         </td>
         <td>
             <div class="pesquisa">
-                <h4>Aões</h4>
                 <div routerLink="/vendas/adicionar">
-                    <app-buton-component intext="Adicionar" />
+                    <app-buton-component intext="Adicionar vendas" />
                 </div>
-                <div routerLink="/roteiro/editar/">
-                    <app-buton-component intext="Imprimir" />
+                <div routerLink="/vendas/meta">
+                    <app-buton-component intext="Adicionar Meta" />
                 </div>
             </div>
         </td>
     </table>
     <div class="container-tabela">
         @if (fechamento && fechamento.length > 0) {
-        <app-vendas-tabela-home [dados]="fechamento"></app-vendas-tabela-home>
+        <app-vendas-tabela-home [dados]="fechamento" [porcentagem]="valorMeta"></app-vendas-tabela-home>
         } @else {
         <p>Sem lançamentos para este mês</p>
         }

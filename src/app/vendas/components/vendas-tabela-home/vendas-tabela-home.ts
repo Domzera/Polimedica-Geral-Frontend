@@ -1,9 +1,9 @@
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, PercentPipe } from '@angular/common';
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { VendasDiarias, VendasInterface, vendasList } from '../../interface/vendas-interface';
 
 @Component({
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, PercentPipe],
   selector: 'app-vendas-tabela-home',
   styleUrl: './vendas-tabela-home.css',
   templateUrl: './vendas-tabela-home.html',
@@ -21,6 +21,7 @@ export class VendasTabelaHome implements OnChanges {
   totalGeralValor: number = 0;
   totalGeralQuant: number = 0;
 
+  @Input() porcentagem: number = 0;
   @Input() dados: VendasInterface[] = [];
   vendasOrganizadas: VendasInterface[] = [];
   vendasLista: vendasList[][] = [];
